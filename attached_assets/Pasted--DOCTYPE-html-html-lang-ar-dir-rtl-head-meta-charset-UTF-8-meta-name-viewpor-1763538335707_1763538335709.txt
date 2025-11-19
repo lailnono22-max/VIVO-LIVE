@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIVO LIVE</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <style>
+        body { font-family: 'Cairo', sans-serif; }
+        .h-screen-ios { height: -webkit-fill-available; }
+        .snap-y { scroll-snap-type: y mandatory; }
+        .snap-start { scroll-snap-align: start; }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+
+    <div id="app-container" class="max-w-sm mx-auto h-screen h-screen-ios bg-gray-800 flex flex-col overflow-hidden">
+
+        <!-- Login Screen (Initially Hidden) -->
+        <div id="login-screen" class="hidden relative flex-col items-center justify-center h-full p-6 bg-gray-900 text-center overflow-hidden">
+            <div id="particles-js" class="absolute inset-0 z-0"></div>
+            <div class="relative z-10 w-full max-w-xs flex flex-col items-center">
+                <h1 class="text-4xl font-bold text-purple-400 mb-8">VIVO LIVE</h1>
+                <input type="text" placeholder="رقم الهاتف أو البريد الإلكتروني" class="w-full bg-gray-800/70 border border-gray-700 rounded-lg px-4 py-2 mb-4 text-white placeholder-gray-500 backdrop-blur-sm">
+                <input type="password" placeholder="كلمة المرور" class="w-full bg-gray-800/70 border border-gray-700 rounded-lg px-4 py-2 mb-4 text-white placeholder-gray-500 backdrop-blur-sm">
+                <button id="login-button" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-lg mb-4">تسجيل الدخول</button>
+                <a href="#" class="text-sm text-purple-400 hover:underline">نسيت كلمة المرور؟</a>
+                <div class="my-4 text-gray-500">أو</div>
+                <div class="flex flex-col space-y-3 w-full">
+                    <button class="w-full bg-red-600/80 hover:bg-red-700 backdrop-blur-sm text-white font-bold py-2 px-4 rounded-lg flex items-center justify-center"><i class="fab fa-google mr-2"></i> متابعة باستخدام جوجل</button>
+                    <button class="w-full bg-blue-800/80 hover:bg-blue-900 backdrop-blur-sm text-white font-bold py-2 px-4 rounded-lg flex items-center justify-center"><i class="fab fa-facebook mr-2"></i> متابعة باستخدام فيسبوك</button>
+                    <button class="w-full bg-black/80 hover:bg-gray-700 backdrop-blur-sm text-white font-bold py-2 px-4 rounded-lg flex items-center justify-center"><i class="fab fa-tiktok mr-2"></i> متابعة باستخدام تيك توك</button>
+                </div>
+                 <p class="mt-6 text-sm text-gray-400">ليس لديك حساب؟ <a href="#" class="text-purple-400 hover:underline">إنشاء حساب</a></p>
+            </div>
+        </div>
+
+        <!-- Main Content (Home / Stream / Profile) -->
+        <div id="main-content" class="flex flex-col h-full">
+            
+            <!-- Home Screen -->
+            <div id="home-screen" class="flex-grow overflow-y-auto">
+                <!-- Header -->
+                <header class="sticky top-0 z-20 p-4 flex justify-between items-center bg-gray-900/80 backdrop-blur-sm border-b border-gray-800">
+                    <div class="flex items-center bg-gray-800 rounded-full p-1">
+                        <button class="px-4 py-1.5 rounded-full text-sm font-bold bg-purple-600 text-white shadow-md">مقترح</button>
+                        <button class="px-4 py-1.5 rounded-full text-sm font-semibold text-gray-400 hover:bg-gray-700/50 transition-colors">قريب منك</button>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button class="text-gray-300 hover:text-white transition-colors"><i class="fas fa-search text-xl"></i></button>
+                        <button class="text-gray-300 hover:text-white transition-colors"><i class="fas fa-bell text-xl"></i></button>
+                    </div>
+                </header>
+                
+                <!-- Stream Grid -->
+                <div class="grid grid-cols-2 gap-2 p-2">
+                    <!-- Stream Item 1 -->
+                    <div class="relative group aspect-[9/16] bg-gray-700 rounded-lg overflow-hidden shadow-lg" onclick="showStreamView()">
+                        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAUEBAAAACwAAAAAAQABAAACAkQBADs=" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" alt="Stream Thumbnail">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                        <div class="absolute top-2 left-2">
+                            <span class="bg-red-600 text-white text-xs font-bold px-2 py-1 rounded-md">LIVE</span>
+                        </div>
+                        <div class="absolute bottom-0 left-0 p-3 text-white w-full">
+                             <p class="font-bold text-sm truncate mb-1">ألعاب مع الأصدقاء</p>
+                             <div class="flex items-center">
+                                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" class="w-5 h-5 rounded-full mr-1.5 border border-purple-500" alt="avatar">
+                                <p class="text-xs text-gray-300 truncate">GamerPro</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Stream Item 2 -->
+                    <div class="relative group aspect-[9/16] bg-gray-700 rounded-lg overflow-hidden shadow-lg" onclick="showStreamView()">
+                        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAUEBAAAACwAAAAAAQABAAACAkQBADs=" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" alt="Stream Thumbnail">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                        <div class="absolute top-2 left-2">
+                             <span class="bg-red-600 text-white text-xs font-bold px-2 py-1 rounded-md">LIVE</span>
+                        </div>
+                        <div class="absolute bottom-0 left-0 p-3 text-white w-full">
+                            <p class="font-bold text-sm truncate mb-1">جلسة طرب</p>
+                            <div class="flex items-center">
+                                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" class="w-5 h-5 rounded-full mr-1.5 border border-purple-500" alt="avatar">
+                                <p class="text-xs text-gray-300 truncate">TheVoice</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Stream Item 3 -->
+                    <div class="relative group aspect-[9/16] bg-gray-700 rounded-lg overflow-hidden shadow-lg" onclick="showStreamView()">
+                        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAUEBAAAACwAAAAAAQABAAACAkQBADs=" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" alt="Stream Thumbnail">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                        <div class="absolute top-2 left-2">
+                             <span class="bg-red-600 text-white text-xs font-bold px-2 py-1 rounded-md">LIVE</span>
+                        </div>
+                        <div class="absolute bottom-0 left-0 p-3 text-white w-full">
+                           <p class="font-bold text-sm truncate mb-1">طبخ صحي وسريع</p>
+                           <div class="flex items-center">
+                                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" class="w-5 h-5 rounded-full mr-1.5 border border-purple-500" alt="avatar">
+                                <p class="text-xs text-gray-300 truncate">ChefAhmad</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Stream Item 4 -->
+                    <div class="relative group aspect-[9/16] bg-gray-700 rounded-lg overflow-hidden shadow-lg" onclick="showStreamView()">
+                        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAUEBAAAACwAAAAAAQABAAACAkQBADs=" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" alt="Stream Thumbnail">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                        <div class="absolute top-2 left-2">
+                             <span class="bg-red-600 text-white text-xs font-bold px-2 py-1 rounded-md">LIVE</span>
+                        </div>
+                        <div class="absolute bottom-0 left-0 p-3 text-white w-full">
+                            <p class="font-bold text-sm truncate mb-1">دردشة مسائية</p>
+                            <div class="flex items-center">
+                                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" class="w-5 h-5 rounded-full mr-1.5 border border-purple-500" alt="avatar">
+                                <p class="text-xs text-gray-300 truncate">TalkWithMe</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stream View (Initially Hidden) -->
+            <div id="stream-view" class="hidden h-full flex-col bg-black">
+                <div class="relative flex-grow">
+                    <!-- Video Placeholder -->
+                    <div class="absolute inset-0 bg-gray-900 flex flex-col items-center justify-center">
+                        <!-- Live Battle View -->
+                        <div id="live-battle" class="w-full h-full flex flex-col pt-16">
+                            <div class="flex-1 grid grid-cols-2 gap-1 relative">
+                                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAUEBAAAACwAAAAAAQABAAACAkQBADs=" class="w-full h-full object-cover" alt="Streamer 1">
+                                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAUEBAAAACwAAAAAAQABAAACAkQBADs=" class="w-full h-full object-cover" alt="Streamer 2">
+                                <!-- VS Separator -->
+                                <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-center">
+                                    <div class="bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full p-2 w-20 h-20 flex items-center justify-center shadow-lg transform -rotate-12">
+                                        <span class="text-white font-black text-3xl italic">VS</span>
+                                    </div>
+                                </div>
+                            </div>
+                             <!-- Score Bar -->
+                            <div class="w-3/4 mx-auto my-2 h-6 bg-gray-700 rounded-full flex overflow-hidden border-2 border-gray-600">
+                                <div class="bg-cyan-400 w-1/2"></div>
+                                <div class="bg-purple-500 w-1/2"></div>
+                            </div>
+                        </div>
+                         <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAUEBAAAACwAAAAAAQABAAACAkQBADs=" class="w-full h-full object-cover absolute inset-0 -z-10" alt="Live Stream">
+                    </div>
+                    
+                    <div class="absolute inset-0 flex flex-col">
+                        <!-- Header -->
+                        <div class="p-3 flex justify-between items-start text-white bg-gradient-to-b from-black/60 to-transparent">
+                            <div class="flex items-center bg-black/30 rounded-full p-1">
+                                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" class="w-8 h-8 rounded-full border-2 border-purple-500" alt="Broadcaster">
+                                <div class="mx-2">
+                                    <p class="font-bold text-sm">GamerPro</p>
+                                    <p class="text-xs text-gray-300">1.2M متابع</p>
+                                </div>
+                                <button class="bg-purple-600 text-white px-3 py-1 text-sm rounded-full font-semibold">متابعة</button>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <div class="flex items-center bg-black/30 rounded-full p-1 pr-2">
+                                    <span class="text-sm font-bold">💎 15.3k</span>
+                                </div>
+                                <button onclick="showHomeScreen()" class="bg-black/30 rounded-full w-8 h-8 flex items-center justify-center">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Chat & Gifts -->
+                        <div class="flex-grow flex flex-col justify-end p-3 space-y-2 overflow-hidden">
+                            <div id="chat-box" class="h-48 overflow-y-auto text-sm space-y-2 text-shadow-lg">
+                                <p><span class="font-bold text-yellow-400">TopFan1:</span> أسطورة!</p>
+                                <p><span class="font-bold text-cyan-400">User_123:</span> 🔥🔥🔥</p>
+                                <p><span class="font-bold text-pink-400">Sara:</span> أهلاً</p>
+                                <p class="text-yellow-300 font-semibold">User_55 أرسل سيارة 🚗</p>
+                            </div>
+                            
+                            <!-- Bottom Controls -->
+                            <div class="flex items-center space-x-2">
+                                <input id="chat-input" type="text" placeholder="اكتب رسالة..." class="flex-grow bg-black/50 border border-gray-600 rounded-full px-4 py-2 text-sm text-white placeholder-gray-400">
+                                <button onclick="showGiftsModal()" class="bg-black/50 rounded-full w-10 h-10 flex-shrink-0"><i class="fas fa-gift text-yellow-400"></i></button>
+                                <button id="send-chat-button" class="bg-black/50 rounded-full w-10 h-10 flex-shrink-0"><i class="fas fa-paper-plane"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Screen (Initially Hidden) -->
+            <div id="profile-screen" class="hidden flex-col h-full bg-gray-900 p-4">
+                 <div class="text-center">
+                    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" class="w-24 h-24 rounded-full mx-auto border-4 border-purple-500" alt="Profile Picture">
+                    <h2 class="text-2xl font-bold mt-3">MyUser_Name</h2>
+                    <p class="text-gray-400">هذا هو البايو الخاص بي. أحب البث المباشر!</p>
+                    <div id="agency-display" class="hidden mt-2 items-center justify-center">
+                        <span class="text-sm bg-cyan-900/50 text-cyan-300 py-1 px-3 rounded-full flex items-center">
+                            <i class="fas fa-users mr-2"></i>
+                            <span id="agency-name-display"></span>
+                        </span>
+                    </div>
+                 <div class="flex justify-center space-x-6 my-4">
+                    <div onclick="showUserListScreen('followers')" class="cursor-pointer p-2 rounded-lg hover:bg-gray-800">
+                        <span id="followers-count" class="font-bold text-lg">0</span> <span class="text-gray-400">متابع</span>
+                    </div>
+                    <div onclick="showUserListScreen('following')" class="cursor-pointer p-2 rounded-lg hover:bg-gray-800">
+                        <span id="following-count" class="font-bold text-lg">0</span> <span class="text-gray-400">أتابعه</span>
+                    </div>
+                 </div>
+                 </div>
+                 <div class="bg-gray-800 rounded-lg p-3 flex justify-around text-center my-4">
+                     <div>
+                         <p class="font-bold text-purple-400 text-xl">💎 5,210</p>
+                         <p class="text-sm text-gray-400">Diamonds</p>
+                     </div>
+                     <div>
+                         <p class="font-bold text-yellow-400 text-xl">🪙 1,500</p>
+                         <p class="text-sm text-gray-400">Coins</p>
+                     </div>
+                 </div>
+                 <div class="flex-grow space-y-3">
+                    <button onclick="showWalletScreen()" class="w-full text-right bg-gray-800 p-3 rounded-lg flex items-center"><i class="fas fa-wallet w-6 mr-3 text-purple-400"></i> المحفظة</button>
+                    <button class="w-full text-right bg-gray-800 p-3 rounded-lg flex items-center"><i class="fas fa-shield-alt w-6 mr-3 text-green-400"></i> التحقق من الهوية (KYC)</button>
+                    <button onclick="showPolicyScreen()" class="w-full text-right bg-gray-800 p-3 rounded-lg flex items-center"><i class="fas fa-file-alt w-6 mr-3 text-gray-400"></i> Agency Policy</button>
+                    <button class="w-full text-right bg-gray-800 p-3 rounded-lg flex items-center"><i class="fas fa-user-edit w-6 mr-3 text-cyan-400"></i> تعديل الملف الشخصي</button>
+                    <button onclick="showAgencyScreen()" class="w-full text-right bg-gray-800 p-3 rounded-lg flex items-center"><i class="fas fa-users w-6 mr-3 text-cyan-400"></i> الانضمام إلى وكالة</button>
+                    <button class="w-full text-right bg-gray-800 p-3 rounded-lg flex items-center"><i class="fas fa-cog w-6 mr-3 text-gray-400"></i> الإعدادات</button>
+                    <button onclick="showLoginScreen()" class="w-full text-right bg-gray-800 p-3 rounded-lg flex items-center"><i class="fas fa-sign-out-alt w-6 mr-3 text-red-400"></i> تسجيل الخروج</button>
+                 </div>
+            </div>
+
+            <!-- Gifts Modal (Initially Hidden) -->
+            <div id="gifts-modal" class="hidden absolute inset-0 bg-black/70 flex flex-col justify-end">
+                <div class="bg-gray-800 rounded-t-2xl p-4">
+                    <div class="flex justify-between items-center mb-4">
+                        <h4 class="text-lg font-bold">إرسال هدية</h4>
+                        <button onclick="hideGiftsModal()" class="text-gray-400"><i class="fas fa-times"></i></button>
+                    </div>
+                    <div class="grid grid-cols-4 gap-4 text-center">
+                        <!-- Gift Item -->
+                        <div class="flex flex-col items-center">
+                            <div class="w-16 h-16 bg-gray-700 rounded-lg flex items-center justify-center text-3xl">🎁</div>
+                            <span class="text-sm mt-1">هدية</span>
+                            <span class="text-xs text-yellow-400">10 🪙</span>
+                        </div>
+                        <!-- Gift Item -->
+                        <div class="flex flex-col items-center">
+                            <div class="w-16 h-16 bg-gray-700 rounded-lg flex items-center justify-center text-3xl">🌹</div>
+                            <span class="text-sm mt-1">وردة</span>
+                            <span class="text-xs text-yellow-400">50 🪙</span>
+                        </div>
+                        <!-- Gift Item -->
+                        <div class="flex flex-col items-center">
+                            <div class="w-16 h-16 bg-gray-700 rounded-lg flex items-center justify-center text-3xl">🚗</div>
+                            <span class="text-sm mt-1">سيارة</span>
+                            <span class="text-xs text-yellow-400">500 🪙</span>
+                        </div>
+                         <!-- Gift Item -->
+                        <div class="flex flex-col items-center">
+                            <div class="w-16 h-16 bg-gray-700 rounded-lg flex items-center justify-center text-3xl">💖</div>
+                            <span class="text-sm mt-1">قلب</span>
+                            <span class="text-xs text-yellow-400">100 🪙</span>
+                        </div>
+                         <!-- Gift Item -->
+                        <div class="flex flex-col items-center">
+                            <div class="w-16 h-16 bg-gray-700 rounded-lg flex items-center justify-center text-3xl">🚀</div>
+                            <span class="text-sm mt-1">صاروخ</span>
+                            <span class="text-xs text-yellow-400">1000 🪙</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-gray-700 flex justify-between items-center">
+                         <div>
+                             <span class="text-yellow-400 font-bold">🪙 1,500</span>
+                             <button class="bg-purple-600 text-white text-sm px-3 py-1 ml-2 rounded-full">شحن</button>
+                         </div>
+                         <button class="bg-purple-600 text-white font-bold py-2 px-6 rounded-lg">إرسال</button>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Policy Screen (Initially Hidden) -->
+            <div id="policy-screen" class="hidden flex-col h-full bg-gray-900 p-4 overflow-y-auto">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-bold">سياسة الوكالة والمكافآت</h2>
+                    <button onclick="showProfileScreen()" class="text-gray-400"><i class="fas fa-times"></i></button>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg p-4 mb-4">
+                    <h3 class="text-lg font-bold mb-2 text-purple-400">جدول التجرات</h3>
+                    <h4 class="font-bold mt-4">مكافأة إضافية (مضيف فردي، فيديو بدون بث فقط):</h4>
+                     <ul class="list-disc list-inside text-gray-300 space-y-1">
+                        <li>أ. سيتم إرسال 100 ألف كوينز إلى حسابك عندما تصل تجرات المضيف المتراكمة إلى 250 ألفًا.</li>
+                        <li>ب. سيتم إرسال 100 ألف كوينز إلى حسابك عندما تصل تجرات المضيف المتراكمة إلى مليون.</li>
+                        <li>ت. سيتم إرسال 200 ألف كوينز إلى حسابك عندما تصل تجرات المضيف المتراكمة إلى 3 ملايين.</li>
+                    </ul>
+
+                    <h4 class="font-bold mt-4">مكافأة الوكالة الإجمالية لتجرات الوكالة:</h4>
+                    <div class="overflow-x-auto mt-2">
+                        <table class="w-full text-sm text-left text-gray-400">
+                            <thead class="text-xs text-gray-300 uppercase bg-gray-700">
+                                <tr>
+                                    <th scope="col" class="px-4 py-2">المستوى</th>
+                                    <th scope="col" class="px-4 py-2">تجرات (ساملأ)</th>
+                                    <th scope="col" class="px-4 py-2">أيام/ساعات</th>
+                                    <th scope="col" class="px-4 py-2">إجمالي بتار المضيف ($)</th>
+                                    <th scope="col" class="px-4 py-2">نسبة الوكالة</th>
+                                    <th scope="col" class="px-4 py-2">بتار الوكالة ($)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-gray-800 border-b border-gray-700">
+                                    <td class="px-4 py-2">D</td><td class="px-4 py-2">160,000</td><td class="px-4 py-2">5D/15H</td><td class="px-4 py-2">14.8</td><td class="px-4 py-2">18%</td><td class="px-4 py-2">2.88</td>
+                                </tr>
+                                 <tr class="bg-gray-800 border-b border-gray-700">
+                                    <td class="px-4 py-2">C</td><td class="px-4 py-2">300,000</td><td class="px-4 py-2">5D/15H</td><td class="px-4 py-2">21</td><td class="px-4 py-2">18%</td><td class="px-4 py-2">5.4</td>
+                                </tr>
+                                <tr class="bg-gray-800 border-b border-gray-700">
+                                    <td class="px-4 py-2">B</td><td class="px-4 py-2">500,000</td><td class="px-4 py-2">5D/15H</td><td class="px-4 py-2">30</td><td class="px-4 py-2">18%</td><td class="px-4 py-2">9</td>
+                                </tr>
+                                <tr class="bg-gray-800 border-b border-gray-700">
+                                    <td class="px-4 py-2">A</td><td class="px-4 py-2">1,000,000</td><td class="px-4 py-2">5D/10H</td><td class="px-4 py-2">50</td><td class="px-4 py-2">18%</td><td class="px-4 py-2">18</td>
+                                </tr>
+                                 <tr class="bg-gray-800 border-b border-gray-700">
+                                    <td class="px-4 py-2">S1</td><td class="px-4 py-2">2,000,000</td><td class="px-4 py-2">5D/10H</td><td class="px-4 py-2">90</td><td class="px-4 py-2">18%</td><td class="px-4 py-2">36</td>
+                                </tr>
+                                <tr class="bg-gray-800 border-b border-gray-700">
+                                    <td class="px-4 py-2">S2</td><td class="px-4 py-2">4,000,000</td><td class="px-4 py-2">4D/8H</td><td class="px-4 py-2">184</td><td class="px-4 py-2">18%</td><td class="px-4 py-2">72</td>
+                                </tr>
+                                <tr class="bg-gray-800 border-b border-gray-700">
+                                    <td class="px-4 py-2">S5</td><td class="px-4 py-2">7,000,000</td><td class="px-4 py-2">4D/8H</td><td class="px-4 py-2">322</td><td class="px-4 py-2">18%</td><td class="px-4 py-2">126</td>
+                                </tr>
+                                <tr class="bg-gray-800 border-b border-gray-700">
+                                    <td class="px-4 py-2">S6</td><td class="px-4 py-2">10,000,000</td><td class="px-4 py-2">/</td><td class="px-4 py-2">450</td><td class="px-4 py-2">18%</td><td class="px-4 py-2">180</td>
+                                </tr>
+                               <tr class="bg-gray-800 border-b border-gray-700">
+                                    <td class="px-4 py-2">S7</td><td class="px-4 py-2">13,000,000</td><td class="px-4 py-2">/</td><td class="px-4 py-2">585</td><td class="px-4 py-2">18%</td><td class="px-4 py-2">234</td>
+                                </tr>
+                                <tr class="bg-gray-800 border-b border-gray-700">
+                                    <td class="px-4 py-2">S8</td><td class="px-4 py-2">16,000,000</td><td class="px-4 py-2">/</td><td class="px-4 py-2">720</td><td class="px-4 py-2">18%</td><td class="px-4 py-2">288</td>
+                                </tr>
+                               <tr class="bg-gray-800 border-b border-gray-700">
+                                    <td class="px-4 py-2">S7</td><td class="px-4 py-2">25,000,000</td><td class="px-4 py-2">/</td><td class="px-4 py-2">1125</td><td class="px-4 py-2">18%</td><td class="px-4 py-2">450</td>
+                                </tr>
+                               <tr class="bg-gray-800 border-b border-gray-700">
+                                    <td class="px-4 py-2">S8</td><td class="px-4 py-2">30,000,000</td><td class="px-4 py-2">/</td><td class="px-4 py-2">1350</td><td class="px-4 py-2">18%</td><td class="px-4 py-2">540</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                     <h4 class="font-bold mt-4">مكافأة الوكالة</h4>
+                     <div class="overflow-x-auto mt-2">
+                        <table class="w-full text-sm text-left text-gray-400">
+                            <thead class="text-xs text-gray-300 uppercase bg-gray-700">
+                                <tr>
+                                    <th scope="col" class="px-4 py-2">المستوى</th>
+                                    <th scope="col" class="px-4 py-2">عدد المضيفين الفعالين</th>
+                                    <th scope="col" class="px-4 py-2">الدخل الإجمالي للوكالة (ساملأ)</th>
+                                    <th scope="col" class="px-4 py-2">مكافأة إضافية</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-gray-800 border-b border-gray-700">
+                                    <td class="px-4 py-2">S</td><td class="px-4 py-2">50</td><td class="px-4 py-2">10,000,000</td><td class="px-4 py-2">5%</td>
+                                </tr>
+                                 <tr class="bg-gray-800 border-b border-gray-700">
+                                    <td class="px-4 py-2">A</td><td class="px-4 py-2">30</td><td class="px-4 py-2">5,000,000</td><td class="px-4 py-2">4%</td>
+                                </tr>
+                                <tr class="bg-gray-800 border-b border-gray-700">
+                                    <td class="px-4 py-2">B</td><td class="px-4 py-2">15</td><td class="px-4 py-2">3,000,000</td><td class="px-4 py-2">3%</td>
+                                </tr>
+                                <tr class="bg-gray-800 border-b border-gray-700">
+                                    <td class="px-4 py-2">C</td><td class="px-4 py-2">5</td><td class="px-4 py-2">1,000,000</td><td class="px-4 py-2">2%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg p-4">
+                    <h3 class="text-lg font-bold mb-2 text-purple-400">سياسة أساسية</h3>
+                     <ul class="list-disc list-inside text-gray-300 space-y-2">
+                        <li><b>دخل من الهدايا:</b> هدايا فاخرة 100% من قيمة الهدية، هدايا الحظ 1-5% من قيمة الهدية.</li>
+                        <li><b>دخل من الألعاب:</b> 0.1% من قيمة الرهان (يعني إذا لعب الداعم بـ 1000 كوينز، دخل المضيف 1 سام).</li>
+                        <li>أرخص سعر شحن من الإدارة: 10000 كوينز = 1$.</li>
+                    </ul>
+                </div>
+                
+                 <div class="bg-gray-800 rounded-lg p-4 mt-4">
+                    <h3 class="text-lg font-bold mb-2 text-purple-400">سياسة التحويل</h3>
+                     <ul class="list-disc list-inside text-gray-300 space-y-2">
+                        <li><b>خصم التحويل:</b> 5% من قيمة السحب (إذا تم سحب 10$، سيتم إرسال 9.5$).</li>
+                        <li><b>وقت التحويل:</b> سيتم إرسال شيت البتار إلى الوكيل كل يوم اثنين وسيتم تحويل البتار إلى الوكيل كل يوم ثلاثاء.</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Wallet Screen (Initially Hidden) -->
+            <div id="wallet-screen" class="hidden flex-col h-full bg-gray-900 p-4 overflow-y-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-bold">المحفظة</h2>
+                    <button onclick="showProfileScreen()" class="text-gray-400"><i class="fas fa-times"></i></button>
+                </div>
+
+                <!-- Balance Display -->
+                <div class="bg-gray-800 rounded-lg p-4 mb-6">
+                    <h3 class="text-lg font-bold mb-4 text-purple-400">رصيدك الحالي</h3>
+                    <div class="flex justify-around text-center">
+                        <div>
+                            <p id="wallet-diamonds-balance" class="font-bold text-purple-400 text-2xl">💎 5,210</p>
+                            <p class="text-sm text-gray-400">Diamonds</p>
+                        </div>
+                        <div>
+                            <p id="wallet-coins-balance" class="font-bold text-yellow-400 text-2xl">🪙 1,500</p>
+                            <p class="text-sm text-gray-400">Coins</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recharge Coins -->
+                <div class="bg-gray-800 rounded-lg p-4 mb-6">
+                    <h3 class="text-lg font-bold mb-4 text-yellow-400">شحن الرصيد (Coins)</h3>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="rechargeCoins(1000)" class="bg-gray-700 hover:bg-gray-600 rounded-lg p-3 text-center">
+                            <p class="font-bold">🪙 1,000</p><p class="text-sm text-gray-400">$10</p>
+                        </button>
+                        <button onclick="rechargeCoins(5000)" class="bg-gray-700 hover:bg-gray-600 rounded-lg p-3 text-center">
+                            <p class="font-bold">🪙 5,000</p><p class="text-sm text-gray-400">$50</p>
+                        </button>
+                         <button onclick="rechargeCoins(10000)" class="bg-gray-700 hover:bg-gray-600 rounded-lg p-3 text-center">
+                            <p class="font-bold">🪙 10,000</p><p class="text-sm text-gray-400">$100</p>
+                        </button>
+                         <button onclick="rechargeCoins(20000)" class="bg-gray-700 hover:bg-gray-600 rounded-lg p-3 text-center">
+                            <p class="font-bold">🪙 20,000</p><p class="text-sm text-gray-400">$200</p>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Withdraw Diamonds -->
+                <div class="bg-gray-800 rounded-lg p-4">
+                    <h3 class="text-lg font-bold mb-4 text-green-400">سحب الأرباح (Diamonds)</h3>
+                    <p class="text-xs text-gray-400 mb-2">10000 ماسة = 1$</p>
+                    <div class="flex items-center space-x-2">
+                        <input id="withdraw-input" type="number" placeholder="ادخل عدد الماسات" class="flex-grow bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-sm text-white placeholder-gray-400">
+                        <button onclick="withdrawDiamonds()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg">سحب</button>
+                    </div>
+                     <p id="withdraw-message" class="text-sm text-red-400 mt-2 h-4"></p>
+                </div>
+            </div>
+
+            <!-- Agency Screen (Initially Hidden) -->
+            <div id="agency-screen" class="hidden flex-col h-full bg-gray-900 p-4 overflow-y-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-bold">الانضمام إلى وكالة</h2>
+                    <button onclick="showProfileScreen()" class="text-gray-400"><i class="fas fa-times"></i></button>
+                </div>
+                <div id="agency-list" class="space-y-3">
+                    <!-- Agency items will be injected here by JavaScript -->
+                </div>
+            </div>
+
+
+            <!-- User List Screen (Initially Hidden) -->
+            <div id="user-list-screen" class="hidden flex-col h-full bg-gray-900 overflow-y-auto">
+                <header class="p-4 flex items-center bg-gray-800 flex-shrink-0">
+                    <button onclick="showProfileScreen()" class="text-gray-400"><i class="fas fa-arrow-right"></i></button>
+                    <h2 id="user-list-title" class="text-xl font-bold text-center flex-grow">المتابعون</h2>
+                </header>
+                <div id="user-list-container" class="p-4 space-y-3">
+                    <!-- User items will be injected here by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Other User Profile Screen (Initially Hidden) -->
+            <div id="other-user-profile-screen" class="hidden flex-col h-full bg-gray-900 p-4">
+                <header class="p-4 flex items-center bg-gray-900 flex-shrink-0 -mx-4 -mt-4 mb-4">
+                    <button onclick="showUserListScreen()" class="text-gray-400"><i class="fas fa-arrow-right"></i></button>
+                    <h2 id="other-user-name-header" class="text-xl font-bold text-center flex-grow"> </h2>
+                </header>
+                 <div class="text-center">
+                    <img id="other-user-img" src="" class="w-24 h-24 rounded-full mx-auto border-4 border-purple-500" alt="Profile Picture">
+                    <h2 id="other-user-name" class="text-2xl font-bold mt-3"></h2>
+                    <p id="other-user-bio" class="text-gray-400"></p>
+                    <div class="flex justify-center space-x-6 my-4">
+                        <div><span id="other-user-followers" class="font-bold text-lg"></span> <span class="text-gray-400">متابع</span></div>
+                        <div><span id="other-user-following" class="font-bold text-lg"></span> <span class="text-gray-400">أتابعه</span></div>
+                    </div>
+                    <button id="other-user-follow-btn" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-lg">متابعة</button>
+                 </div>
+                 <div class="flex-grow mt-6">
+                    <h3 class="text-lg font-bold text-gray-400 text-center">منشورات المستخدم</h3>
+                    <p class="text-center text-gray-500 mt-4">لا توجد منشورات لعرضها.</p>
+                 </div>
+            </div>
+
+            <!-- Go Live Modal (Initially Hidden) -->
+            <div id="go-live-modal" class="hidden absolute inset-0 bg-black/70 flex items-center justify-center p-4">
+                <div class="bg-gray-800 rounded-2xl p-6 w-full max-w-sm">
+                    <h3 class="text-xl font-bold text-center mb-4">بدء بث مباشر</h3>
+                    <input type="text" placeholder="أضف عنواناً للبث..." class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 mb-3 text-white placeholder-gray-400">
+                    <select class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 mb-3 text-white">
+                        <option>ألعاب</option>
+                        <option>دردشة</option>
+                        <option>موسيقى</option>
+                        <option>طبخ</option>
+                    </select>
+                    <select class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 mb-4 text-white">
+                        <option>بث عام</option>
+                        <option>بث خاص</option>
+                    </select>
+                    <button id="start-stream-button" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-lg">ابدأ البث الآن</button>
+                    <button id="cancel-go-live-button" class="w-full bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded-lg mt-2">إلغاء</button>
+                </div>
+            </div>
+
+            <!-- Bottom Navigation -->
+            <nav id="nav-bar" class="flex-shrink-0 bg-gray-900 flex justify-around items-center p-2">
+                <button onclick="showHomeScreen()" class="flex flex-col items-center w-1/5 text-purple-400">
+                    <i class="fas fa-home"></i>
+                    <span class="text-xs mt-1">الرئيسية</span>
+                </button>
+                <button class="flex flex-col items-center w-1/5 text-gray-400">
+                    <i class="fas fa-compass"></i>
+                    <span class="text-xs mt-1">اكتشف</span>
+                </button>
+                <button onclick="showGoLiveModal()" class="w-16 h-10 flex items-center justify-center bg-purple-600 rounded-2xl text-white text-2xl">
+                    <i class="fas fa-plus"></i>
+                </button>
+                <button class="flex flex-col items-center w-1/5 text-gray-400">
+                    <i class="fas fa-inbox"></i>
+                    <span class="text-xs mt-1">الرسائل</span>
+                </button>
+                <button onclick="showProfileScreen()" class="flex flex-col items-center w-1/5 text-gray-400">
+                    <i class="fas fa-user"></i>
+                    <span class="text-xs mt-1">ملفي</span>
+                </button>
+            </nav>
+
+        </div>
+    </div>
+
+    <script>
+        const loginScreen = document.getElementById('login-screen');
+        const mainContent = document.getElementById('main-content');
+        const homeScreen = document.getElementById('home-screen');
+        const streamView = document.getElementById('stream-view');
+        const profileScreen = document.getElementById('profile-screen');
+        const goLiveModal = document.getElementById('go-live-modal');
+        const giftsModal = document.getElementById('gifts-modal');
+        const policyScreen = document.getElementById('policy-screen');
+        const walletScreen = document.getElementById('wallet-screen');
+        const agencyScreen = document.getElementById('agency-screen');
+        const userListScreen = document.getElementById('user-list-screen');
+        const otherUserProfileScreen = document.getElementById('other-user-profile-screen');
+        const navBar = document.getElementById('nav-bar');
+
+        function hideAllMainScreens() {
+            homeScreen.classList.add('hidden');
+            streamView.classList.add('hidden');
+            profileScreen.classList.add('hidden');
+            policyScreen.classList.add('hidden');
+            walletScreen.classList.add('hidden');
+            agencyScreen.classList.add('hidden');
+            userListScreen.classList.add('hidden');
+            otherUserProfileScreen.classList.add('hidden');
+        }
+
+        function showWalletScreen() {
+            hideAllMainScreens();
+            walletScreen.classList.remove('hidden');
+            walletScreen.classList.add('flex');
+            navBar.classList.add('hidden');
+            navBar.classList.remove('flex');
+        }
+
+        function showAgencyScreen() {
+            hideAllMainScreens();
+            agencyScreen.classList.remove('hidden');
+            agencyScreen.classList.add('flex');
+            navBar.classList.add('hidden');
+            navBar.classList.remove('flex');
+            populateAgencies();
+        }
+
+        function showPolicyScreen() {
+            hideAllMainScreens();
+            policyScreen.classList.remove('hidden');
+            policyScreen.classList.add('flex');
+            navBar.classList.add('hidden');
+            navBar.classList.remove('flex');
+        }
+
+        function showLoginScreen() {
+            mainContent.classList.add('hidden');
+            loginScreen.classList.remove('hidden');
+            loginScreen.classList.add('flex');
+            navBar.classList.add('hidden');
+            navBar.classList.remove('flex');
+
+            // Particles.js initialization
+            if (window.particlesJS) {
+                particlesJS('particles-js', {
+                    "particles": {
+                        "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
+                        "color": { "value": "#8B5CF6" }, // Purple color
+                        "shape": { "type": "circle" },
+                        "opacity": { "value": 0.5, "random": true },
+                        "size": { "value": 3, "random": true },
+                        "line_linked": { "enable": true, "distance": 150, "color": "#4F46E5", "opacity": 0.4, "width": 1 },
+                        "move": { "enable": true, "speed": 2, "direction": "none", "random": false, "straight": false, "out_mode": "out", "bounce": false }
+                    },
+                    "interactivity": {
+                        "detect_on": "canvas",
+                        "events": { "onhover": { "enable": true, "mode": "repulse" }, "resize": true },
+                        "modes": { "repulse": { "distance": 100, "duration": 0.4 } }
+                    },
+                    "retina_detect": true
+                });
+            }
+        }
+
+        const loginButton = document.getElementById('login-button');
+        loginButton.addEventListener('click', () => {
+            showHomeScreen();
+        });
+
+        function showHomeScreen() {
+            hideAllMainScreens();
+            mainContent.classList.remove('hidden');
+            loginScreen.classList.add('hidden');
+            loginScreen.classList.remove('flex');
+            homeScreen.classList.remove('hidden');
+            navBar.classList.remove('hidden');
+            navBar.classList.add('flex');
+        }
+        
+        function showStreamView() {
+            hideAllMainScreens();
+            streamView.classList.remove('hidden');
+            streamView.classList.add('flex');
+            navBar.classList.add('hidden');
+            navBar.classList.remove('flex');
+        }
+
+        function showGoLiveModal() {
+            goLiveModal.classList.remove('hidden');
+            goLiveModal.classList.add('flex');
+        }
+
+        function hideGoLiveModal() {
+            goLiveModal.classList.add('hidden');
+            goLiveModal.classList.remove('flex');
+        }
+
+        const startStreamButton = document.getElementById('start-stream-button');
+        startStreamButton.addEventListener('click', () => {
+            hideGoLiveModal();
+            showStreamView();
+        });
+
+        const cancelGoLiveButton = document.getElementById('cancel-go-live-button');
+        cancelGoLiveButton.addEventListener('click', () => {
+            hideGoLiveModal();
+        });
+
+        function showGiftsModal() {
+            giftsModal.classList.remove('hidden');
+            giftsModal.classList.add('flex');
+        }
+
+        function hideGiftsModal() {
+            giftsModal.classList.add('hidden');
+            giftsModal.classList.remove('flex');
+        }
+
+        function showProfileScreen() {
+            hideAllMainScreens();
+            profileScreen.classList.remove('hidden');
+            profileScreen.classList.add('flex');
+            navBar.classList.remove('hidden');
+            navBar.classList.add('flex');
+        }
+
+        const chatInput = document.getElementById('chat-input');
+        const sendChatButton = document.getElementById('send-chat-button');
+        const chatBox = document.getElementById('chat-box');
+
+        let userCoins = 1500;
+        let userDiamonds = 5210;
+
+        const walletCoinsBalance = document.getElementById('wallet-coins-balance');
+        const walletDiamondsBalance = document.getElementById('wallet-diamonds-balance');
+        const withdrawInput = document.getElementById('withdraw-input');
+        const withdrawMessage = document.getElementById('withdraw-message');
+        const agencyList = document.getElementById('agency-list');
+        const agencyDisplay = document.getElementById('agency-display');
+        const agencyNameDisplay = document.getElementById('agency-name-display');
+
+        const randomAgencies = [
+            { name: 'وكالة النجوم', id: 'AG123', img: 'logo1.png' },
+            { name: 'وكالة الأبطال', id: 'AG456', img: 'logo2.png' },
+            { name: 'وكالة الإبداع', id: 'AG789', img: 'logo3.png' },
+            { name: 'وكالة المستقبل', id: 'AG101', img: 'logo4.png' },
+            { name: 'وكالة القمة', id: 'AG112', img: 'logo5.png' },
+        ];
+
+        function populateAgencies() {
+            agencyList.innerHTML = '';
+            randomAgencies.forEach(agency => {
+                const agencyElement = document.createElement('div');
+                agencyElement.className = 'bg-gray-800 p-4 rounded-lg flex items-center justify-between';
+                agencyElement.innerHTML = `
+                    <div class="flex items-center">
+                        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" class="w-12 h-12 rounded-full mr-4 bg-purple-500" alt="Agency Logo">
+                        <div>
+                            <h4 class="font-bold text-lg">${agency.name}</h4>
+                            <p class="text-sm text-gray-400">ID: ${agency.id}</p>
+                        </div>
+                    </div>
+                    <button onclick="joinAgency('${agency.name}')" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-lg">تقديم طلب</button>
+                `;
+                agencyList.appendChild(agencyElement);
+            });
+        }
+
+        function joinAgency(agencyName) {
+            agencyNameDisplay.textContent = agencyName;
+            agencyDisplay.classList.remove('hidden');
+            agencyDisplay.classList.add('flex');
+            showProfileScreen();
+            alert(`تم إرسال طلب الانضمام إلى ${agencyName} بنجاح!`);
+        }
+
+        function updateUserBalances() {
+            walletCoinsBalance.innerHTML = `🪙 ${userCoins.toLocaleString()}`;
+            walletDiamondsBalance.innerHTML = `💎 ${userDiamonds.toLocaleString()}`;
+            document.querySelector('#gifts-modal .text-yellow-400.font-bold').innerHTML = `🪙 ${userCoins.toLocaleString()}`;
+             document.querySelector('#profile-screen .text-yellow-400.text-xl').innerHTML = `🪙 ${userCoins.toLocaleString()}`;
+            document.querySelector('#profile-screen .text-purple-400.text-xl').innerHTML = `💎 ${userDiamonds.toLocaleString()}`;
+        }
+
+        function rechargeCoins(amount) {
+            userCoins += amount;
+            updateUserBalances();
+            alert(`تم شحن ${amount} عملة إلى حسابك بنجاح!`);
+        }
+
+        function withdrawDiamonds() {
+            const amount = parseInt(withdrawInput.value);
+            if (isNaN(amount) || amount <= 0) {
+                withdrawMessage.textContent = 'الرجاء إدخال مبلغ صحيح للسحب.';
+                return;
+            }
+            if (amount > userDiamonds) {
+                withdrawMessage.textContent = 'رصيدك من الماسات غير كافٍ.';
+                return;
+            }
+            
+            const dollars = amount / 10000;
+            userDiamonds -= amount;
+            updateUserBalances();
+            withdrawInput.value = '';
+            withdrawMessage.textContent = `تم تقديم طلب سحب لـ ${dollars.toFixed(2)}.`;
+            
+            setTimeout(() => {
+                withdrawMessage.textContent = '';
+            }, 3000);
+        }
+
+
+        sendChatButton.addEventListener('click', () => {
+            const message = chatInput.value;
+            if (message.trim() !== ' ') {
+                const messageElement = document.createElement('p');
+                messageElement.innerHTML = `<span class="font-bold text-white">You:</span> ${message}`;
+                chatBox.appendChild(messageElement);
+                chatInput.value = '';
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+             showLoginScreen();
+             updateUserBalances();
+             updateFollowerCounts(); 
+        });
+
+        let currentUserList = null; 
+
+        const fakeUsers = {
+            'user1': { id: 'user1', name: 'أحمد', bio: 'أحب ألعاب الفيديو والموسيقى', followersCount: 10500, followingCount: 150, isFollowing: true },
+            'user2': { id: 'user2', name: 'فاطمة', bio: 'فنانة ومصممة جرافيك', followersCount: 25000, followingCount: 300, isFollowing: false },
+            'user3': { id: 'user3', name: 'خالد', bio: 'مبرمج ومطور ويب', followersCount: 5000, followingCount: 50, isFollowing: true },
+            'user4': { id: 'user4', name: 'سارة', bio: 'طباخة ماهرة ومحبة للحيوانات', followersCount: 7500, followingCount: 80, isFollowing: false },
+            'user5': { id: 'user5', name: 'يوسف', bio: 'مدون سفر ومصور فوتوغرافي', followersCount: 12000, followingCount: 200, isFollowing: true },
+        };
+
+        const mainUser = {
+            followers: ['user1', 'user3', 'user5'],
+            following: ['user2', 'user4'],
+        };
+
+        function updateFollowerCounts(){
+            document.getElementById('followers-count').textContent = mainUser.followers.length;
+            document.getElementById('following-count').textContent = mainUser.following.length;
+        }
+
+        function showUserListScreen(listType) {
+            hideAllMainScreens();
+            userListScreen.classList.remove('hidden');
+            userListScreen.classList.add('flex');
+            navBar.classList.add('hidden');
+            navBar.classList.remove('flex');
+
+            currentUserList = listType; 
+
+            const userListContainer = document.getElementById('user-list-container');
+            const userListTitle = document.getElementById('user-list-title');
+            userListContainer.innerHTML = ''; 
+
+            let userIdsToShow = [];
+            if (listType === 'followers') {
+                userListTitle.textContent = 'المتابعون';
+                userIdsToShow = mainUser.followers;
+            } else {
+                userListTitle.textContent = 'أتابعه';
+                userIdsToShow = mainUser.following;
+            }
+
+            userIdsToShow.forEach(userId => {
+                const user = fakeUsers[userId];
+                const userElement = document.createElement('div');
+                userElement.className = 'bg-gray-800 p-3 rounded-lg flex items-center justify-between';
+                userElement.innerHTML = `
+                    <div class="flex items-center cursor-pointer" onclick="showOtherUserProfileScreen('${user.id}')">
+                        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" class="w-12 h-12 rounded-full mr-4 bg-gray-700" alt="User Avatar">
+                        <div>
+                            <h4 class="font-bold">${user.name}</h4>
+                            <p class="text-sm text-gray-400">${user.bio}</p>
+                        </div>
+                    </div>
+                    <button onclick="toggleFollow(this, '${user.id}')" class="${user.isFollowing ? 'bg-gray-600' : 'bg-purple-600'} text-white font-bold py-1 px-3 rounded-lg text-sm">${user.isFollowing ? 'إلغاء المتابعة' : 'متابعة'}</button>
+                `;
+                userListContainer.appendChild(userElement);
+            });
+        }
+
+        function showOtherUserProfileScreen(userId) {
+            hideAllMainScreens();
+            otherUserProfileScreen.classList.remove('hidden');
+            otherUserProfileScreen.classList.add('flex');
+
+            const user = fakeUsers[userId];
+
+            document.getElementById('other-user-name-header').textContent = user.name;
+            document.getElementById('other-user-img').src = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+            document.getElementById('other-user-name').textContent = user.name;
+            document.getElementById('other-user-bio').textContent = user.bio;
+            document.getElementById('other-user-followers').textContent = user.followersCount.toLocaleString();
+            document.getElementById('other-user-following').textContent = user.followingCount.toLocaleString();
+            
+            const followButton = document.getElementById('other-user-follow-btn');
+            followButton.textContent = user.isFollowing ? 'إلغاء المتابعة' : 'متابعة';
+            followButton.className = `w-full ${user.isFollowing ? 'bg-gray-600 hover:bg-gray-700' : 'bg-purple-600 hover:bg-purple-700'} text-white font-bold py-2 px-4 rounded-lg`;
+            followButton.setAttribute('onclick', `toggleFollow(this, '${user.id}')`);
+        }
+        
+        function toggleFollow(button, userId) {
+            const user = fakeUsers[userId];
+            user.isFollowing = !user.isFollowing;
+
+            if (user.isFollowing) {
+                if (!mainUser.following.includes(userId)) mainUser.following.push(userId);
+            } else {
+                mainUser.following = mainUser.following.filter(id => id !== userId);
+            }
+
+            updateFollowerCounts(); 
+            if(userListScreen.classList.contains('flex')){
+                 showUserListScreen(currentUserList);
+            } else if(otherUserProfileScreen.classList.contains('flex')){
+                showOtherUserProfileScreen(userId); 
+            }
+        }
+    </script>
+
+</body>
+</html>
